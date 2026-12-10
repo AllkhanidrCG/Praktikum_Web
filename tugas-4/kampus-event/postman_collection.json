@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "KampusEvent API - Modul 4",
+    "description": "Koleksi pengujian endpoint CRUD /api/events untuk Tugas 4 Praktikum Web",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET Semua Event",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events"]
+        }
+      }
+    },
+    {
+      "name": "2. GET Cari Event (?cari=seminar)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events?cari=seminar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events"],
+          "query": [{ "key": "cari", "value": "seminar" }]
+        }
+      }
+    },
+    {
+      "name": "3. POST Tambah Event Baru (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Kuliah Umum Cyber Security\",\n  \"kategori\": \"Seminar\",\n  \"tanggal\": \"2026-12-30\",\n  \"lokasi\": \"Aula Fakultas Teknik\",\n  \"kuota\": 120\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events"]
+        }
+      }
+    },
+    {
+      "name": "4. POST Validasi Input Kosong (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"\",\n  \"kuota\": 0\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events"]
+        }
+      }
+    },
+    {
+      "name": "5. GET Detail Event ID 1 (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "1"]
+        }
+      }
+    },
+    {
+      "name": "6. PATCH Ubah Status & Kuota Event ID 1 (200 OK)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dibuka\": false,\n  \"kuota\": 200\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/events/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "1"]
+        }
+      }
+    },
+    {
+      "name": "7. DELETE Event ID 4 (200 OK)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events/4",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "4"]
+        }
+      }
+    },
+    {
+      "name": "8. DELETE Event ID Fiktif 999 (404 Not Found)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events", "999"]
+        }
+      }
+    }
+  ]
+}
