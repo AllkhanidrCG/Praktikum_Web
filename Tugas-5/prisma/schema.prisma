@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model LabItem {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  name        String
+  category    String
+  quantity    Int      @default(0)
+  location    String
+  condition   String   @default("Baik")
+  isAvailable Boolean  @default(true)
+  receivedAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
