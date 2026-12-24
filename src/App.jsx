@@ -114,7 +114,7 @@ function App() {
       <header className="header-app">
         <div>
           <span className="header-badge">Praktikum Web — Modul 6</span>
-          <h1>Inventaris Pribadi</h1>
+          <h1>Manajemen Inventaris Pribadi</h1>
           <p>
             Kelola daftar aset dan barang pribadi Anda secara terstruktur, terhitung otomatis,
             dan tersimpan langsung di peramban.
