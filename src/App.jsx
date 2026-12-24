@@ -1,18 +1,53 @@
-// src/App.jsx — Iterasi 1: Integrasi ItemForm dan ItemList
-import { useEffect, useState } from 'react';
+// src/App.jsx — Iterasi 2: Ringkasan statistik, pencarian, filter & pengurutan
+import { useEffect, useMemo, useState } from 'react';
 import './App.css';
 import ItemForm from './components/ItemForm.jsx';
 import ItemList from './components/ItemList.jsx';
+import SearchFilterBar from './components/SearchFilterBar.jsx';
+import SummaryStats from './components/SummaryStats.jsx';
 import { SAMPLE_ITEMS } from './data/sampleItems.js';
 import { CONDITIONS, STORAGE_KEY, loadItemsFromStorage } from './utils/format.js';
 
 function App() {
   const [items, setItems] = useState(() => loadItemsFromStorage(SAMPLE_ITEMS));
   const [editingItem, setEditingItem] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const [selectedCondition, setSelectedCondition] = useState('Semua');
+  const [sortBy, setSortBy] = useState('newest');
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items]);
+
+  const filteredItems = useMemo(() => {
+    const keyword = searchQuery.trim().toLowerCase();
+
+    const filtered = items.filter((item) => {
+      const matchesKeyword =
+        keyword === '' ||
+        item.name.toLowerCase().includes(keyword) ||
+        item.category.toLowerCase().includes(keyword) ||
+        (item.location || '').toLowerCase().includes(keyword);
+      const matchesCategory =
+        selectedCategory === 'Semua' || item.category === selectedCategory;
+      const matchesCondition =
+        selectedCondition === 'Semua' || item.condition === selectedCondition;
+      return matchesKeyword && matchesCategory && matchesCondition;
+    });
+
+    const sorted = [...filtered];
+    if (sortBy === 'name-asc') {
+      sorted.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+    } else if (sortBy === 'value-desc') {
+      sorted.sort((a, b) => b.quantity * b.price - a.quantity * a.price);
+    } else if (sortBy === 'qty-desc') {
+      sorted.sort((a, b) => b.quantity - a.quantity);
+    } else {
+      sorted.sort((a, b) => b.id - a.id);
+    }
+    return sorted;
+  }, [items, searchQuery, selectedCategory, selectedCondition, sortBy]);
 
   const handleSubmitItem = (itemPayload) => {
     if (editingItem) {
@@ -49,6 +84,13 @@ function App() {
     );
   };
 
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('Semua');
+    setSelectedCondition('Semua');
+    setSortBy('newest');
+  };
+
   return (
     <div className="wadah">
       <header className="header-app">
@@ -68,6 +110,8 @@ function App() {
           </span>
         </div>
       </header>
+
+      <SummaryStats items={items} />
 
       <section className="kartu">
         <div className="kartu-header">
@@ -92,10 +136,25 @@ function App() {
               Klik badge kondisi untuk mengganti status barang secara cepat.
             </p>
           </div>
-          <span className="kartu-sub">{items.length} jenis barang</span>
+          <span className="kartu-sub">
+            Menampilkan {filteredItems.length} dari {items.length} jenis barang
+          </span>
         </div>
+
+        <SearchFilterBar
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
+          selectedCondition={selectedCondition}
+          onConditionChange={setSelectedCondition}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
+          onResetFilters={handleResetFilters}
+        />
+
         <ItemList
-          items={items}
+          items={filteredItems}
           allCount={items.length}
           onEditItem={handleEditItem}
           onDeleteItem={handleDeleteItem}
