@@ -1,6 +1,7 @@
-// src/App.jsx — Iterasi 2: Ringkasan statistik, pencarian, filter & pengurutan
+// src/App.jsx — Iterasi 3: Integrasi penuh seluruh modul Inventaris Pribadi
 import { useEffect, useMemo, useState } from 'react';
 import './App.css';
+import DataActions from './components/DataActions.jsx';
 import ItemForm from './components/ItemForm.jsx';
 import ItemList from './components/ItemList.jsx';
 import SearchFilterBar from './components/SearchFilterBar.jsx';
@@ -91,6 +92,23 @@ function App() {
     setSortBy('newest');
   };
 
+  const handleRestoreSample = () => {
+    setItems(SAMPLE_ITEMS.map((item) => ({ ...item })));
+    setEditingItem(null);
+    handleResetFilters();
+  };
+
+  const handleClearAll = () => {
+    setItems([]);
+    setEditingItem(null);
+  };
+
+  const handleImportItems = (importedItems) => {
+    setItems(importedItems);
+    setEditingItem(null);
+    handleResetFilters();
+  };
+
   return (
     <div className="wadah">
       <header className="header-app">
@@ -161,6 +179,18 @@ function App() {
           onCycleCondition={handleCycleCondition}
         />
       </section>
+
+      <DataActions
+        items={items}
+        onRestoreSample={handleRestoreSample}
+        onClearAll={handleClearAll}
+        onImportItems={handleImportItems}
+      />
+
+      <footer className="footer-app">
+        Inventaris Pribadi • IF21W0508 Praktikum Web (Modul 6) • Spec-Driven Vibe Coding &amp;
+        React/Vite
+      </footer>
     </div>
   );
 }
