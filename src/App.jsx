@@ -1,4 +1,4 @@
-// src/App.jsx — Iterasi 3: Integrasi penuh seluruh modul Inventaris Pribadi
+// src/App.jsx — Iterasi 3: Integrasi penuh seluruh modul Inventaris Pribadi (setelah resolusi konflik)
 import { useEffect, useMemo, useState } from 'react';
 import './App.css';
 import DataActions from './components/DataActions.jsx';
@@ -114,7 +114,7 @@ function App() {
       <header className="header-app">
         <div>
           <span className="header-badge">Praktikum Web — Modul 6</span>
-          <h1>Manajemen Inventaris Pribadi</h1>
+          <h1>Inventaris Pribadi — Manajemen Aset</h1>
           <p>
             Kelola daftar aset dan barang pribadi Anda secara terstruktur, terhitung otomatis,
             dan tersimpan langsung di peramban.
